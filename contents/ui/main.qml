@@ -13,33 +13,72 @@ WallpaperItem {
   }
 
   Image {
-    id: img1
+    id: wallpaperImage
     anchors.fill: parent
     fillMode: Image.PreserveAspectCrop
     asynchronous: true
-  }
-
-  Image {
-    id: img2
-    anchors.fill: parent
-    fillMode: Image.PreserveAspectCrop
-    asynchronous: true
-    opacity: 0.0
   }
 
   function updateLogic() {
-    var arr = ["01-Early-Morning.png", "02-Mid-Morning.png", "03-Late-Morning.png", "04-Early-Afternoon.png", "05-Mid-Afternoon.png", "06-Late-Afternoon.png", "07-Early-Evening.png", "08-Mid-Evening.png", "09-Late-Evening.png", "10-Early-Night.png", "11-Mid-Night.png", "12-Late-Night.png"];
+    var slots = [
+      {
+        start: 0,
+        file: "12-Late-Night.png"
+      },
+      {
+        start: 300,
+        file: "01-Early-Morning.png"
+      },
+      {
+        start: 420,
+        file: "02-Mid-Morning.png"
+      },
+      {
+        start: 540,
+        file: "03-Late-Morning.png"
+      },
+      {
+        start: 660,
+        file: "04-Early-Afternoon.png"
+      },
+      {
+        start: 780,
+        file: "05-Mid-Afternoon.png"
+      },
+      {
+        start: 900,
+        file: "06-Late-Afternoon.png"
+      },
+      {
+        start: 1020,
+        file: "07-Early-Evening.png"
+      },
+      {
+        start: 1140,
+        file: "08-Mid-Evening.png"
+      },
+      {
+        start: 1260,
+        file: "09-Late-Evening.png"
+      },
+      {
+        start: 1320,
+        file: "10-Early-Night.png"
+      },
+      {
+        start: 1380,
+        file: "11-Mid-Night.png"
+      }
+    ];
     var d = new Date();
     var mins = d.getHours() * 60 + d.getMinutes();
-    // 1440 minutes / 12 images = 120 minutes per image
-    var idx = Math.floor(mins / 120);
-    var nextIdx = (idx + 1) % 12;
-    var prog = (mins % 120) / 120.0;
+    var idx = 0;
+    for (var i = 0; i < slots.length; i++) {
+      if (mins >= slots[i].start)
+        idx = i;
+    }
 
-    // Portable relative path
     var path = "../images/";
-    img1.source = path + arr[idx];
-    img2.source = path + arr[nextIdx];
-    img2.opacity = prog;
+    wallpaperImage.source = path + slots[idx].file;
   }
 }

@@ -1,0 +1,12 @@
+{
+  "KPackageStructure": "Plasma/Wallpaper",
+  "KPlugin": {
+    "Authors": [{ "Name": "TaylanTatli" }],
+    "Id": "BitDay",
+    "Name": "BitDay Dynamic Wallpaper",
+    "Icon": "preferences-desktop-color",
+    "Description": "A beautiful dynamic pixel wallpaper,",
+    "ServiceTypes": ["Plasma/Wallpaper"],
+    "Version": "1.0"
+  }
+}
